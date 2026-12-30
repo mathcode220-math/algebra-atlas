@@ -1,0 +1,9 @@
+fmod IDEA is
+  sort Elt .
+  op e : -> Elt .
+  op _*_ : Elt Elt -> Elt [assoc id: e] .
+  vars X Y Z : Elt .
+  *** فكرة جبرية جديدة: عملية مربعها هو نفسه دائماً
+  eq X * X = X .
+endfm
+red in IDEA : (X:Elt * Y:Elt) * (X:Elt * Y:Elt) .
