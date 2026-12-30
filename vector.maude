@@ -1,0 +1,17 @@
+fmod VECTOR is
+  sorts Scalar Vec .
+  ops 0 1 a b : -> Scalar .
+  op _+_ : Scalar Scalar -> Scalar .
+  op _*_ : Scalar Scalar -> Scalar .
+  ops z v w : -> Vec .
+  op _+v_ : Vec Vec -> Vec .
+  op scale : Scalar Vec -> Vec .
+  vars A B : Scalar . vars V W : Vec .
+  eq scale(A, scale(B, V)) = scale(A * B, V) .
+  eq scale(1, V) = V .
+  eq scale(0, V) = z .
+  eq scale(A, V +v W) = scale(A, V) +v scale(A, W) .
+  eq V +v z = V .
+  eq z +v V = V .
+endfm
+red in VECTOR : scale(a, scale(b, v +v w)) .

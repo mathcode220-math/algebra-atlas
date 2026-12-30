@@ -1,0 +1,34 @@
+fmod EXPLORER is
+  sorts Val State .
+  ops 0 1 2 q : -> Val .
+  op s : Val Val Val -> State .
+  op tbl : Val Val Val Val Val -> Val .
+  vars X Y Z A B C : Val .
+  eq tbl(0,0,X,Y,Z) = 0 .
+  eq tbl(1,1,X,Y,Z) = 1 .
+  eq tbl(2,2,X,Y,Z) = 2 .
+  eq tbl(0,1,X,Y,Z) = X .  eq tbl(1,0,X,Y,Z) = X .
+  eq tbl(0,2,X,Y,Z) = Y .  eq tbl(2,0,X,Y,Z) = Y .
+  eq tbl(1,2,X,Y,Z) = Z .  eq tbl(2,1,X,Y,Z) = Z .
+  op assoc3 : Val Val Val Val Val Val -> Bool .
+  eq assoc3(A,B,C,X,Y,Z) = tbl(tbl(A,B,X,Y,Z),C,X,Y,Z) == tbl(A,tbl(B,C,X,Y,Z),X,Y,Z) .
+  op ok : Val Val Val -> Bool .
+  eq ok(X,Y,Z) =
+    assoc3(0,0,0,X,Y,Z) and assoc3(0,0,1,X,Y,Z) and assoc3(0,0,2,X,Y,Z) and
+    assoc3(0,1,0,X,Y,Z) and assoc3(0,1,1,X,Y,Z) and assoc3(0,1,2,X,Y,Z) and
+    assoc3(0,2,0,X,Y,Z) and assoc3(0,2,1,X,Y,Z) and assoc3(0,2,2,X,Y,Z) and
+    assoc3(1,0,0,X,Y,Z) and assoc3(1,0,1,X,Y,Z) and assoc3(1,0,2,X,Y,Z) and
+    assoc3(1,1,0,X,Y,Z) and assoc3(1,1,1,X,Y,Z) and assoc3(1,1,2,X,Y,Z) and
+    assoc3(1,2,0,X,Y,Z) and assoc3(1,2,1,X,Y,Z) and assoc3(1,2,2,X,Y,Z) and
+    assoc3(2,0,0,X,Y,Z) and assoc3(2,0,1,X,Y,Z) and assoc3(2,0,2,X,Y,Z) and
+    assoc3(2,1,0,X,Y,Z) and assoc3(2,1,1,X,Y,Z) and assoc3(2,1,2,X,Y,Z) and
+    assoc3(2,2,0,X,Y,Z) and assoc3(2,2,1,X,Y,Z) and assoc3(2,2,2,X,Y,Z) .
+endfm
+mod SEARCH is
+  inc EXPLORER .
+  vars X Y Z : Val .
+  rl s(q,Y,Z) => s(0,Y,Z) . rl s(q,Y,Z) => s(1,Y,Z) . rl s(q,Y,Z) => s(2,Y,Z) .
+  rl s(X,q,Z) => s(X,0,Z) . rl s(X,q,Z) => s(X,1,Z) . rl s(X,q,Z) => s(X,2,Z) .
+  rl s(X,Y,q) => s(X,Y,0) . rl s(X,Y,q) => s(X,Y,1) . rl s(X,Y,q) => s(X,Y,2) .
+endm
+search in SEARCH : s(q,q,q) =>* s(X:Val,Y:Val,Z:Val) such that ok(X:Val,Y:Val,Z:Val) .
